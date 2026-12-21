@@ -14,3 +14,8 @@ __pycache__/
 /mlruns/
 /outputs/
 /.dvc/site-cache/
+/.dvc/config.local
+/.dvc/tmp
+/.dvc/cache
+/data/aethergrid-smart-mobility-data-50k.zip
+/models/model.joblib
