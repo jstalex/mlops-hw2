@@ -1,0 +1,79 @@
+schema: '2.0'
+stages:
+  evaluate:
+    cmd: python evaluate.py
+    deps:
+    - path: data/aethergrid-smart-mobility-data-50k.zip
+      hash: md5
+      md5: 6fc6447e1d0f145f23921498bc0ec049
+      size: 1890637
+    - path: evaluate.py
+      hash: md5
+      md5: fb225125a6b20d760ded3b3feea882b4
+      size: 1288
+    - path: features.py
+      hash: md5
+      md5: aff59273c349652a8709661870b74e30
+      size: 2168
+    - path: models/model.joblib
+      hash: md5
+      md5: 1a6485e7bbecbaa8e4a1216bd7eb6d31
+      size: 563062
+    - path: models/report.json
+      hash: md5
+      md5: b2f3412857a962d1667a6d992d7c5f2f
+      size: 1127
+    - path: monitoring.py
+      hash: md5
+      md5: 3fe5b0010b232cf5757b9fb976b56c96
+      size: 2797
+    - path: requirements-serving.txt
+      hash: md5
+      md5: 05c205920362b005327d011fa799c5e6
+      size: 182
+    outs:
+    - path: outputs/metrics.json
+      hash: md5
+      md5: 1dc3d648580b48c9d55b36e507245162
+      size: 226
+    - path: outputs/reference.json
+      hash: md5
+      md5: 971b139f89b091fb9336a1792960dfff
+      size: 3298
+  experiment:
+    cmd: python experiment.py
+    deps:
+    - path: data/aethergrid-smart-mobility-data-50k.zip
+      hash: md5
+      md5: 6fc6447e1d0f145f23921498bc0ec049
+      size: 1890637
+    - path: experiment.py
+      hash: md5
+      md5: 1305a2fe0c843e4af247581777dd7cf6
+      size: 2775
+    - path: features.py
+      hash: md5
+      md5: aff59273c349652a8709661870b74e30
+      size: 2168
+    - path: models/model.joblib
+      hash: md5
+      md5: 1a6485e7bbecbaa8e4a1216bd7eb6d31
+      size: 563062
+    - path: outputs/metrics.json
+      hash: md5
+      md5: 1dc3d648580b48c9d55b36e507245162
+      size: 226
+    - path: requirements.txt
+      hash: md5
+      md5: 2a51bcbf1ba006aa67e247b4fb0728a3
+      size: 73
+    params:
+      params.yaml:
+        experiment.logistic_c:
+        - 0.03
+        - 0.1
+    outs:
+    - path: outputs/experiments.json
+      hash: md5
+      md5: 3d118413a991e09da04908dd5ac8dd07
+      size: 311

@@ -1,0 +1,5 @@
+outs:
+- md5: 6fc6447e1d0f145f23921498bc0ec049
+  size: 1890637
+  hash: md5
+  path: aethergrid-smart-mobility-data-50k.zip

@@ -1,0 +1,15 @@
+.DS_Store
+.venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.pytest_cache/
+.ruff_cache/
+.env
+.env.*
+*.log
+*.tmp
+/*.tar
+/.dvc-storage/
+/mlruns/
+/outputs/

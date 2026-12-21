@@ -1,0 +1,2 @@
+experiment:
+  logistic_c: [0.03, 0.1]

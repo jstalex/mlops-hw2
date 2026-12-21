@@ -1,0 +1,5 @@
+-r requirements-serving.txt
+dvc==3.62.0
+mlflow==2.22.0
+
+pathspec==0.12.1

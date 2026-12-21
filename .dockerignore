@@ -1,0 +1,9 @@
+**
+!requirements-serving.txt
+!features.py
+!monitoring.py
+!service.py
+!models/
+!models/model.joblib
+!outputs/
+!outputs/reference.json

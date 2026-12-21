@@ -1,0 +1,72 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: aethergrid
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: aethergrid
+  template:
+    metadata:
+      labels:
+        app: aethergrid
+    spec:
+      automountServiceAccountToken: false
+      containers:
+        - name: api
+          image: aethergrid-api:2
+          imagePullPolicy: Never
+          ports:
+            - name: http
+              containerPort: 8000
+          startupProbe:
+            httpGet:
+              path: /health
+              port: http
+            periodSeconds: 2
+            failureThreshold: 30
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: http
+            periodSeconds: 3
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: http
+            periodSeconds: 10
+          resources:
+            requests:
+              cpu: 100m
+              memory: 192Mi
+            limits:
+              cpu: "1"
+              memory: 512Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            runAsNonRoot: true
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+          volumeMounts:
+            - name: tmp
+              mountPath: /tmp
+      volumes:
+        - name: tmp
+          emptyDir:
+            sizeLimit: 32Mi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: aethergrid
+  labels:
+    app: aethergrid
+spec:
+  selector:
+    app: aethergrid
+  ports:
+    - name: http
+      port: 8000
+      targetPort: http

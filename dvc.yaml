@@ -1,0 +1,30 @@
+stages:
+  evaluate:
+    cmd: python evaluate.py
+    deps:
+      - data/aethergrid-smart-mobility-data-50k.zip
+      - models/model.joblib
+      - models/report.json
+      - evaluate.py
+      - features.py
+      - monitoring.py
+      - requirements-serving.txt
+    metrics:
+      - outputs/metrics.json:
+          cache: false
+    outs:
+      - outputs/reference.json
+  experiment:
+    cmd: python experiment.py
+    deps:
+      - data/aethergrid-smart-mobility-data-50k.zip
+      - models/model.joblib
+      - outputs/metrics.json
+      - experiment.py
+      - features.py
+      - requirements.txt
+    params:
+      - experiment.logistic_c
+    outs:
+      - outputs/experiments.json:
+          cache: false

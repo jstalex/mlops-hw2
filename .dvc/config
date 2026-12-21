@@ -1,0 +1,4 @@
+[core]
+    remote = bootstrap
+['remote "bootstrap"']
+    url = ../bootstrap/dvc

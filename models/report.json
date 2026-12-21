@@ -1,0 +1,46 @@
+{
+  "source": "https://www.kaggle.com/datasets/shanza30/aethergrid-smart-mobility-data-50k",
+  "dataset_version": 1,
+  "license": "CC0: Public Domain",
+  "raw_rows": 50000,
+  "raw_columns": 14,
+  "train_rows": 40000,
+  "test_rows": 10000,
+  "features": [
+    "start_lat",
+    "start_lon",
+    "end_lat",
+    "end_lon",
+    "distance_km",
+    "time_sin",
+    "time_cos",
+    "traffic",
+    "weather",
+    "vehicle_type",
+    "day_of_week",
+    "is_weekend"
+  ],
+  "target": "slow_trip",
+  "speed_threshold_kmh": 25,
+  "positive_class": "speed_kmh < 25",
+  "model": "LogisticRegression",
+  "best_params": {
+    "model__C": 0.03
+  },
+  "cv": {
+    "type": "StratifiedKFold",
+    "folds": 5,
+    "random_state": 42
+  },
+  "preprocessing": "Median and scaling for numeric features, mode and one-hot for categories",
+  "augmentation": "SMOTENC on each training fold only, and on full training data for final refit",
+  "cv_f1": 0.688416,
+  "test_f1": 0.68764,
+  "test_accuracy": 0.8054,
+  "baseline_test_f1": 0.0,
+  "baseline_test_accuracy": 0.7452,
+  "versions": {
+    "scikit-learn": "1.5.2",
+    "imbalanced-learn": "0.12.4"
+  }
+}
