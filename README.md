@@ -1,6 +1,6 @@
 # ДЗ 2. MLOps для AetherGrid
 
-Логистическая регрессия из ДЗ 1 предсказывает, будет ли средняя скорость поездки ниже 25 км/ч. [AetherGrid на Kaggle](https://www.kaggle.com/datasets/shanza30/aethergrid-smart-mobility-data-50k) содержит 50 000 синтетических поездок и распространяется по CC0.
+Логистическая регрессия из ДЗ 1 предсказывает, будет ли средняя скорость поездки ниже 25 км/ч. [AetherGrid на Kaggle](https://www.kaggle.com/datasets/shanza30/aethergrid-smart-mobility-data-50k) содержит 50 000 синтетических поездок.
 
 | Проверка | Результат |
 | --- | --- |
@@ -16,11 +16,11 @@
 
 ![Дашборд Grafana с метриками контрольного прогона](docs/grafana.png)
 
-**MLflow 3.18.2 · Compare.** Сравниваю параметры и метрики трёх запусков. Для двух значений `C` показаны результаты кросс-валидации, для модели из ДЗ 1 — результаты теста.
+**MLflow 3.18.2 · Compare.** Параметры и метрики трёх запусков. Для двух значений `C` показаны результаты кросс-валидации.
 
 ![Таблица сравнения параметров и метрик трёх запусков MLflow](docs/mlflow-compare.png)
 
-**MLflow · Artifacts.** Открываю сохранённый отчёт `metrics.json` с тестовыми метриками и матрицей ошибок. В том же запуске доступен файл модели `model.joblib`.
+**MLflow · Artifacts.** Отчёт `metrics.json` с тестовыми метриками и матрицей ошибок. В том же запуске доступен файл модели `model.joblib`.
 
 ![Сохранённая модель и отчёт с метриками во вкладке Artifacts](docs/mlflow-artifacts.png)
 
@@ -39,7 +39,7 @@ dvc metrics show
 mlflow server --backend-store-uri sqlite:///.mlflow/tracking.db --host 127.0.0.1 --port 15000
 ```
 
-В [MLflow](http://127.0.0.1:15000) выбираю **Model training → Runs**. В отдельном терминале разворачиваю API и мониторинг:
+В MLflow **Model training → Runs**. В отдельном терминале запускается API и мониторинг:
 
 ```bash
 minikube start -p aethergrid --driver=docker --container-runtime=containerd --keep-context
@@ -50,18 +50,11 @@ kubectl --context aethergrid rollout status deploy/aethergrid
 sh k8s/monitoring/install.sh
 ```
 
-Открываю порты в отдельных терминалах:
+Порты в отдельных терминалах:
 
 ```bash
 kubectl --context aethergrid port-forward svc/aethergrid 18080:8000
 kubectl --context aethergrid -n aethergrid-monitoring port-forward svc/grafana 13000:80
-```
-
-[Grafana](http://127.0.0.1:13000/d/aethergrid/aethergrid-c2b7-monitoring-modeli) использует логин `admin`. Получаю пароль командой:
-
-```bash
-kubectl --context aethergrid -n aethergrid-monitoring get secret grafana \
-  -o jsonpath='{.data.admin-password}' | base64 -d
 ```
 
 После первых сборов метрик запускаю `python smoke.py`. Логи прогнозов доступны через `kubectl --context aethergrid logs deploy/aethergrid`.
@@ -70,4 +63,4 @@ kubectl --context aethergrid -n aethergrid-monitoring get secret grafana \
 
 Каждые 100 прогнозов сравниваю распределения входных признаков с обучающей выборкой. Если PSI одного признака достигает 0,25 в двух окнах подряд, проверяю, нужно ли переобучение. Второе окно помогает отсеять разовый всплеск.
 
-Связываю прогноз с фактической скоростью по ID запроса. Ещё один повод проверить модель — F1 ниже 0,64 на 500 новых размеченных поездках. Сравниваю кандидата с текущей моделью на более позднем тесте и логирую результаты в MLflow. Разворачиваю новый тег при росте F1 без ухудшения задержки и доли ошибок. При регрессии возвращаю предыдущий тег.
+Связываю прогноз с фактической скоростью по ID запроса. Ещё один повод проверить модель — F1 ниже 0,64 на 500 новых размеченных поездках. Сравниваю кандидата с текущей моделью на более позднем тесте. Разворачиваю новый тег при росте F1 без ухудшения задержки и доли ошибок. При регрессии возвращаю предыдущий тег.
