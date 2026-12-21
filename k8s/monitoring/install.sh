@@ -9,8 +9,6 @@ helm repo add prometheus-community https://prometheus-community.github.io/helm-c
 helm repo add grafana-community https://grafana-community.github.io/helm-charts
 helm repo update prometheus-community grafana-community
 
-kubectl --context "$context" apply -f "$monitoring/prometheus-access.yaml"
-
 helm upgrade --install prometheus prometheus-community/prometheus \
   --version 31.3.1 --kube-context "$context" --namespace "$namespace" --create-namespace \
   --values "$monitoring/prometheus-values.yaml" --wait --timeout 8m

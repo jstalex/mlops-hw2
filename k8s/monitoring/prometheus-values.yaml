@@ -37,17 +37,8 @@ scrapeConfigs:
   kubernetes-pods-slow: {enabled: false}
   aethergrid:
     metrics_path: /metrics
-    kubernetes_sd_configs:
-      - role: endpointslice
-        namespaces:
-          names: [default]
-    relabel_configs:
-      - source_labels:
-          - __meta_kubernetes_service_name
-          - __meta_kubernetes_endpointslice_port_name
-          - __meta_kubernetes_endpointslice_endpoint_conditions_ready
-        action: keep
-        regex: aethergrid;http;true
+    static_configs:
+      - targets: ["aethergrid.default.svc.cluster.local:8000"]
 serverFiles:
   alerting_rules.yml:
     groups:
