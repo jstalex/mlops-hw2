@@ -12,11 +12,11 @@
 
 ## Метрики
 
-**Grafana и Prometheus** — запросы, p95 задержки, доля ошибок и PSI по признакам. Число запросов на панели оценивается по точкам сбора Prometheus.
+**Grafana 13.4.0 и Prometheus 3.17.0** — запросы, p95 задержки, доля ошибок и PSI по признакам. Число запросов на панели оценивается по точкам сбора Prometheus.
 
 ![Дашборд Grafana с метриками контрольного прогона](docs/grafana.png)
 
-**MLflow · Compare.** Сравниваю параметры и метрики трёх запусков. Для двух значений `C` показаны результаты кросс-валидации, для модели из ДЗ 1 — результаты теста.
+**MLflow 3.18.2 · Compare.** Сравниваю параметры и метрики трёх запусков. Для двух значений `C` показаны результаты кросс-валидации, для модели из ДЗ 1 — результаты теста.
 
 ![Таблица сравнения параметров и метрик трёх запусков MLflow](docs/mlflow-compare.png)
 
@@ -26,7 +26,7 @@
 
 ## Запуск
 
-Нужны Python 3.11, Docker, Minikube, kubectl и Helm. DVC восстанавливает данные и модель из `bootstrap/dvc`, затем пересчитывает метрики и регистрирует запуски в MLflow.
+Нужны Python 3.11, Docker, Minikube, kubectl и Helm. DVC 3.67.1 восстанавливает данные и модель из `bootstrap/dvc`, затем пересчитывает метрики и регистрирует запуски в локальной базе MLflow.
 
 ```bash
 python3.11 -m venv .venv
@@ -36,10 +36,10 @@ export DVC_SITE_CACHE_DIR="${TMPDIR:-/tmp}/aethergrid-dvc"
 dvc pull
 dvc repro
 dvc metrics show
-mlflow ui --backend-store-uri ./mlruns --host 127.0.0.1 --port 15000
+mlflow server --backend-store-uri sqlite:///.mlflow/tracking.db --host 127.0.0.1 --port 15000
 ```
 
-[MLflow](http://127.0.0.1:15000). В отдельном терминале разворачиваю API и мониторинг:
+В [MLflow](http://127.0.0.1:15000) выбираю **Model training → Runs**. В отдельном терминале разворачиваю API и мониторинг:
 
 ```bash
 minikube start -p aethergrid --driver=docker --container-runtime=containerd --keep-context

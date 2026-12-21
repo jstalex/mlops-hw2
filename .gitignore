@@ -12,6 +12,7 @@ __pycache__/
 /*.tar
 /.dvc-storage/
 /mlruns/
+/.mlflow/
 /outputs/
 /.dvc/site-cache/
 /.dvc/config.local

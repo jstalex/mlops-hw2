@@ -15,7 +15,7 @@ resources:
     cpu: 100m
     memory: 128Mi
   limits:
-    memory: 384Mi
+    memory: 512Mi
 grafana.ini:
   analytics:
     reporting_enabled: false

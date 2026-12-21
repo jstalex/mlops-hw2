@@ -49,8 +49,8 @@ stages:
       size: 1890637
     - path: experiment.py
       hash: md5
-      md5: 1305a2fe0c843e4af247581777dd7cf6
-      size: 2775
+      md5: adc18db881ac092ca836496ecb856c15
+      size: 3220
     - path: features.py
       hash: md5
       md5: aff59273c349652a8709661870b74e30
@@ -65,8 +65,8 @@ stages:
       size: 226
     - path: requirements.txt
       hash: md5
-      md5: 2a51bcbf1ba006aa67e247b4fb0728a3
-      size: 73
+      md5: 54368c5f7478b46adf6d5a123810ad44
+      size: 55
     params:
       params.yaml:
         experiment.logistic_c:
@@ -75,5 +75,5 @@ stages:
     outs:
     - path: outputs/experiments.json
       hash: md5
-      md5: 3d118413a991e09da04908dd5ac8dd07
+      md5: 284cca58832c06decdc96cb49973ffdd
       size: 311

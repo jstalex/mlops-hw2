@@ -21,8 +21,19 @@ def main():
     metrics = json.loads((OUTPUTS / "metrics.json").read_text())
     folds = StratifiedKFold(n_splits=5, shuffle=True, random_state=RANDOM_STATE)
 
-    mlflow.set_tracking_uri(os.environ.get("MLFLOW_TRACKING_URI", (ROOT / "mlruns").as_uri()))
-    mlflow.set_experiment("AetherGrid")
+    experiment_name = "AetherGrid"
+    tracking_uri = os.environ.get("MLFLOW_TRACKING_URI")
+    if tracking_uri:
+        mlflow.set_tracking_uri(tracking_uri)
+    else:
+        tracking_dir = ROOT / ".mlflow"
+        tracking_dir.mkdir(exist_ok=True)
+        mlflow.set_tracking_uri(f"sqlite:///{tracking_dir / 'tracking.db'}")
+        if mlflow.get_experiment_by_name(experiment_name) is None:
+            mlflow.create_experiment(
+                experiment_name, artifact_location=(tracking_dir / "artifacts").as_uri(),
+            )
+    mlflow.set_experiment(experiment_name)
     dataset = mlflow.data.from_pandas(
         X_train.assign(slow_trip=y_train), source=str(DATA), name="AetherGrid train",
         targets="slow_trip",

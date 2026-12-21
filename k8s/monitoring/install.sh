@@ -16,7 +16,7 @@ helm upgrade --install prometheus prometheus-community/prometheus \
 kubectl --context "$context" apply -f "$monitoring/grafana-storage.yaml"
 
 helm upgrade --install grafana grafana-community/grafana \
-  --version 11.6.1 --kube-context "$context" --namespace "$namespace" \
+  --version 15.5.0 --kube-context "$context" --namespace "$namespace" \
   --values "$monitoring/grafana-values.yaml" \
   --set-file "dashboards.default.aethergrid.json=$monitoring/dashboard.json" \
   --wait --timeout 8m
